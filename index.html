@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Eropa Silver — Koleksi Perhiasan Perak Murni 925
+    </title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="assets/img/logo/logo_eropa_silver.ico"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="landing">
+    <!-- Navigasi Utama Storefront -->
+    <header class="topbar">
+      <div class="topbar-container">
+        <a href="index.html" class="brand-logo-wrap">
+          <img
+            src="assets/img/logo/logo_64x64.png"
+            alt="Eropa Silver"
+            class="brand-logo-desktop"
+            width="56"
+            height="56"
+          />
+          <img
+            src="assets/img/logo/logo_48x48.png"
+            alt="Eropa Silver"
+            class="brand-logo-mobile"
+            width="44"
+            height="44"
+          />
+          <div class="brand-title-group">
+            <span class="brand-name">EROPA <span>SILVER</span></span>
+            <span class="brand-subtitle"
+              >Fine Silver Jewelry</span
+            >
+          </div>
+        </a>
+
+        <nav class="topbar-nav" id="mainTopbarNav" aria-label="Menu Utama">
+          <a href="#koleksi-perhiasan" class="nav-link active"
+            >Koleksi Perhiasan</a
+          >
+          <a href="#simulasi-gramasi" class="nav-link">Simulasi Harga</a>
+          <a href="#layanan-toko" class="nav-link">Layanan Toko</a>
+          <a href="#ringkasan-koleksi" class="nav-link">Daftar Koleksi</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="silver-rate-pill">
+            <span>Harga Perak Hari Ini:</span>
+            <strong>Rp 30.000 - Rp 35.000/gr</strong>
+          </div>
+          <button type="button" class="cart-trigger-btn js-open-cart">
+            <span>Keranjang</span>
+            <span class="cart-badge-count js-cart-count">2</span>
+          </button>
+          <a
+            href="login.html"
+            id="publicAuthBtn"
+            class="btn btn-sm btn-outline-light"
+            >Masuk Akun</a
+          >
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobileMenuBtn"
+            aria-label="Buka Menu"
+          >
+            &#9776;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner Utama -->
+    <section class="hero-banner">
+      <div class="hero-container">
+        <div>
+          <span class="hero-tag"
+            >KOLEKSI PERAK EROPA SILVER</span
+          >
+          <h1 class="hero-title">
+            Kilau Elegan Perhiasan Perak Siap Pakai
+            <span>Eropa Silver</span>
+          </h1>
+          <p class="hero-desc">
+            Temukan rangkaian perhiasan perak siap pakai mulai dari Kalung,
+            Gelang, Anting, Cincin, hingga Liontin. Pilih sesuai gram yang Anda
+            inginkan &mdash; gelang dan kalung model rantai bisa dipotong bila
+            kebesaran, serta bisa ditukar tambah atau dijual kembali dengan nota
+            Eropa Silver.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#koleksi-perhiasan" class="btn btn-gold"
+              >Jelajahi Koleksi</a
+            >
+            <a
+              href="login.html"
+              id="heroDashboardBtn"
+              class="btn btn-outline-light"
+              >Masuk ke Dashboard</a
+            >
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat-box">
+              <strong id="heroTotalModels">17 Koleksi</strong>
+              <span>5 Kategori Perhiasan</span>
+            </div>
+            <div class="hero-stat-box">
+              <strong id="heroTotalWeight">99,2 gr</strong>
+              <span>Total Gramasi Koleksi</span>
+            </div>
+            <div class="hero-stat-box">
+              <strong id="heroTotalValue">Rp 3.068.000</strong>
+              <span>Nilai Katalog Aktif</span>
+            </div>
+            <div class="hero-stat-box">
+              <strong>Rp 30-35rb</strong>
+              <span>Tarif Dasar / Gram</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-emblem-card">
+          <img
+            src="assets/img/logo/logo_256x256.png"
+            alt="Berlian Eropa Silver"
+            class="hero-logo-256"
+            width="210"
+            height="210"
+          />
+          <div class="hero-emblem-caption">BERLIAN EROPA SILVER</div>
+          <p class="hero-emblem-sub">
+            Keaslian Gramasi Terjamin, Pengerjaan Presisi
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Konten Utama -->
+    <main class="main-container">
+      <!-- Katalog 5 Kategori Perhiasan -->
+      <section id="koleksi-perhiasan" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Katalog Koleksi Perhiasan Perak</h2>
+            <p style="font-size: 0.82rem; color: #6b7280">
+              Pilih kategori perhiasan siap pakai atau cari model favorit Anda
+            </p>
+          </div>
+          <div style="flex: 1 1 240px; max-width: 340px">
+            <input
+              type="search"
+              id="landingSearchInput"
+              class="form-control"
+              placeholder="Cari model atau kode koleksi..."
+            />
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="category-tabs" role="tablist">
+            <button
+              type="button"
+              class="cat-tab-btn active js-landing-cat-tab"
+              data-cat="ALL"
+            >
+              Semua Koleksi (17)
+            </button>
+            <button
+              type="button"
+              class="cat-tab-btn js-landing-cat-tab"
+              data-cat="KALUNG"
+            >
+              Kalung (4)
+            </button>
+            <button
+              type="button"
+              class="cat-tab-btn js-landing-cat-tab"
+              data-cat="GELANG"
+            >
+              Gelang (4)
+            </button>
+            <button
+              type="button"
+              class="cat-tab-btn js-landing-cat-tab"
+              data-cat="ANTING"
+            >
+              Anting (4)
+            </button>
+            <button
+              type="button"
+              class="cat-tab-btn js-landing-cat-tab"
+              data-cat="CINCIN"
+            >
+              Cincin (3)
+            </button>
+            <button
+              type="button"
+              class="cat-tab-btn js-landing-cat-tab"
+              data-cat="LIONTIN"
+            >
+              Liontin (2)
+            </button>
+          </div>
+
+          <div id="landingCatalogGrid" class="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- Simulasi Kalkulator Harga Gramasi -->
+      <section id="simulasi-gramasi" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">
+              Kalkulator Estimasi Harga Perhiasan Perak
+            </h2>
+            <p style="font-size: 0.82rem; color: #6b7280">
+              Hitung perkiraan harga perhiasan berdasarkan berat gramasi dan
+              tingkat kerumitan model
+            </p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="calc-box">
+            <div class="calc-grid">
+              <div class="form-group">
+                <label class="form-label" for="pubCalcWeight"
+                  >Berat Perhiasan (gr)</label
+                >
+                <input
+                  type="number"
+                  id="pubCalcWeight"
+                  class="form-control"
+                  step="0.1"
+                  min="0.5"
+                  value="5.6"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pubCalcRate"
+                  >Kategori Kerumitan dan Tatahan</label
+                >
+                <select id="pubCalcRate" class="form-control">
+                  <option value="30" selected>
+                    Reguler — Rp 30.000/gr (Rantai dan Polos)
+                  </option>
+                  <option value="35">
+                    Premium — Rp 35.000/gr (Tatahan Permata dan Detail)
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Potong Gelang / Kalung Rantai</label>
+                <div
+                  style="
+                    font-size: 0.8rem;
+                    color: rgba(255, 255, 255, 0.75);
+                    padding: 0.4rem 0;
+                  "
+                >
+                  Gelang / kalung rantai kebesaran? Bisa dipotong di toko, lalu
+                  kasir menimbang ulang dan menghitung harga sesuai gram akhir.
+                  <a
+                    href="#layanan-toko"
+                    style="
+                      color: #d4af37;
+                      font-weight: 700;
+                      text-decoration: underline;
+                    "
+                    >Lihat ketentuan</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="calc-result-banner">
+              <div>
+                <div
+                  style="
+                    font-size: 0.74rem;
+                    color: #d4af37;
+                    text-transform: uppercase;
+                    font-weight: 700;
+                  "
+                >
+                  Rincian Perhitungan Gramasi
+                </div>
+                <div id="pubCalcFormula" class="calc-formula-text">
+                  5,6 gr &times; Rp 30.000/gr
+                </div>
+              </div>
+              <div style="text-align: right">
+                <div style="font-size: 0.74rem; color: #e5e7eb">
+                  Estimasi Harga:
+                </div>
+                <div id="pubCalcResult" class="calc-total-highlight">
+                  Rp 168.000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layanan dan Ketentuan Toko -->
+      <section id="layanan-toko" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Layanan dan Ketentuan Toko</h2>
+            <p style="font-size: 0.82rem; color: #6b7280">
+              Eropa Silver hanya menjual perhiasan siap pakai &mdash; tidak menerima
+              pesanan custom dan tidak menerima cicilan
+            </p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="policy-grid js-store-policies"></div>
+        </div>
+      </section>
+
+      <!-- Tabel Ringkasan Koleksi -->
+      <section id="ringkasan-koleksi" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Ikhtisar Koleksi Perhiasan Eropa Silver</h2>
+            <p style="font-size: 0.82rem; color: #6b7280">
+              Daftar ketersediaan model dan total gramasi pada 5 kategori utama
+            </p>
+          </div>
+          <a href="login.html" class="btn btn-sm btn-charcoal"
+            >Masuk untuk Memesan</a
+          >
+        </div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kategori Koleksi</th>
+                  <th style="text-align: center">Varian Model</th>
+                  <th style="text-align: center">Total Berat</th>
+                  <th style="text-align: right">Total Nilai Koleksi</th>
+                </tr>
+              </thead>
+              <tbody id="landingInventorySummaryBody"></tbody>
+              <tfoot id="landingInventorySummaryFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div style="display: flex; align-items: center; gap: 0.75rem">
+          <img
+            src="assets/img/logo/logo_48x48.png"
+            alt="Eropa Silver"
+            width="36"
+            height="36"
+          />
+          <div>
+            <strong style="color: #ffffff">Eropa Silver</strong><br />
+            <span>Butik Perhiasan Perak Murni 925, Pembayaran Lunas</span>
+          </div>
+        </div>
+        <div>
+          <span
+            >&copy; 2026 Toko Eropa Silver. Seluruh hak cipta dilindungi.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Dashboard — Eropa Silver</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/logo/logo_eropa_silver.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="owner">
+
+  <!-- Shell Dashboard Owner (Terinspirasi admin referensi.jpg) -->
+  <div class="owner-shell" id="own-top">
+
+    <!-- Sidebar Putih Bersih di Kiri -->
+    <aside class="owner-light-sidebar">
+      <div>
+        <a href="index.html" class="brand-logo-wrap" style="padding:4px 8px;">
+          <img src="assets/img/logo/logo_64x64.png" alt="Eropa Silver" class="brand-logo-desktop" width="40" height="40">
+          <img src="assets/img/logo/logo_48x48.png" alt="Eropa Silver" class="brand-logo-mobile" width="38" height="38">
+          <span class="brand-name" style="font-size:1.05rem;">EROPA<span>SILVER</span></span>
+        </a>
+
+        <nav class="owner-side-nav" aria-label="Menu Eksekutif">
+          <button type="button" class="owner-nav-link bento-nav-item active" data-target="own-top">
+            <span>&#8962;</span>
+            <span>Ringkasan</span>
+          </button>
+          <button type="button" class="owner-nav-link bento-nav-item" data-target="own-statistik">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Statistik Nilai</span>
+          </button>
+          <button type="button" class="owner-nav-link bento-nav-item" data-target="own-analitik">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22 8 9l4-6 4 6-4 13z"/></svg>
+            <span>Katalog Kategori</span>
+            <span class="owner-side-badge">5</span>
+          </button>
+          <button type="button" class="owner-nav-link bento-nav-item" data-target="own-kelola-admin">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Tim Operasional</span>
+            <span class="owner-side-badge">3</span>
+          </button>
+          <button type="button" class="owner-nav-link bento-nav-item" data-target="own-ekspor">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Laporan Harga</span>
+          </button>
+          <button type="button" class="owner-nav-link js-reset-data">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Reset Data</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Kartu Bawah Sidebar: Ekspor Dokumen Resmi -->
+      <div class="owner-promo-box">
+        <div style="width:42px;height:42px;border-radius:50%;background:var(--purple-light);color:var(--purple-deep);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:12px;">
+          &#9819;
+        </div>
+        <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:4px;">Laporan Daftar Harga</h3>
+        <p style="font-size:0.76rem;color:var(--purple-muted);margin-bottom:14px;">
+          Unduh dokumen resmi katalog perhiasan dalam format cetak PDF maupun Excel.
+        </p>
+        <a href="laporan-harga.html" class="btn btn-dark" style="width:100%;">
+          Cetak PDF Sekarang
+        </a>
+      </div>
+    </aside>
+
+    <!-- Area Konten Kanan -->
+    <div style="display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+      <div>
+        <!-- Header Atas -->
+        <header class="owner-header">
+          <div class="owner-header-title">
+            <div>
+              <h1 style="font-size:1.75rem;font-weight:700;color:var(--purple-deep);line-height:1.15;">Ikhtisar Eksekutif</h1>
+              <p style="font-size:0.8rem;color:var(--purple-muted);">Pantau performa nilai inventaris perak, omzet penjualan, dan komposisi kategori</p>
+            </div>
+            <span class="badge badge-gold" style="padding:7px 14px;font-size:0.8rem;">17 Koleksi</span>
+          </div>
+
+          <div class="owner-header-actions">
+            <a href="laporan-harga.html" class="circle-arrow-btn" style="background:#FFF;" title="Cetak PDF"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+            <div class="owner-user-pill">
+              <span style="width:34px;height:34px;border-radius:50%;background:var(--purple-pastel);color:var(--purple-deep);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;" class="js-user-initials">HW</span>
+              <div style="line-height:1.2;">
+                <small style="font-size:0.68rem;color:var(--purple-muted);display:block;">Selamat datang</small>
+                <strong style="font-size:0.82rem;" class="js-user-fullname">H. Hendra Wijaya</strong>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline js-logout-btn" style="margin-left:4px;color:#DC2626;">Keluar</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- BARIS 1: 4 Kartu KPI Bento -->
+        <section class="owner-kpi-grid-4">
+          <!-- Kartu 1: Featured Lavender -->
+          <div class="owner-kpi-tile featured-lavender">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-arrow-btn" style="background:#FFFFFF;border:none;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22 8 9l4-6 4 6-4 13z"/></svg></span>
+              <a href="#own-analitik" class="circle-arrow-btn">&#8599;</a>
+            </div>
+            <div>
+              <strong style="font-size:1.75rem;font-weight:700;display:block;" id="ownKpiCatalogValue">Rp 3.068.000</strong>
+              <span style="font-size:0.78rem;opacity:0.8;">Nilai Total Katalog</span>
+            </div>
+          </div>
+
+          <!-- Kartu 2: Putih -->
+          <div class="owner-kpi-tile">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-arrow-btn" style="background:var(--purple-canvas);border:none;">&#9819;</span>
+              <a href="#own-statistik" class="circle-arrow-btn">&#8599;</a>
+            </div>
+            <div>
+              <div style="display:flex;align-items:baseline;gap:6px;">
+                <strong style="font-size:1.75rem;font-weight:700;" id="ownSageTotalWeight">99,2 gr</strong>
+                <small style="font-size:0.72rem;color:var(--purple-muted);">Perak 925</small>
+              </div>
+              <span style="font-size:0.78rem;color:var(--purple-muted);">Total Berat Inventaris</span>
+            </div>
+          </div>
+
+          <!-- Kartu 3: Putih -->
+          <div class="owner-kpi-tile">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-arrow-btn" style="background:var(--purple-canvas);border:none;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <a href="#own-kelola-admin" class="circle-arrow-btn">&#8599;</a>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="font-size:1.75rem;font-weight:700;">17</strong>
+                <span class="badge badge-gold">+5 Kategori</span>
+              </div>
+              <span style="font-size:0.78rem;color:var(--purple-muted);">Varian Model Aktif</span>
+            </div>
+          </div>
+
+          <!-- Kartu 4: Putih -->
+          <div class="owner-kpi-tile">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="circle-arrow-btn" style="background:var(--purple-canvas);border:none;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+              <a href="#own-ekspor" class="circle-arrow-btn">&#8599;</a>
+            </div>
+            <div>
+              <strong style="font-size:1.75rem;font-weight:700;display:block;" id="ownKpiMonthlyRevenue">Rp 1.049.000</strong>
+              <span style="font-size:0.78rem;color:var(--purple-muted);">Omzet Lunas Terverifikasi</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- BARIS 2: Statistik Paired Bars (Kiri) dan Bubble Cluster Kategori (Kanan) -->
+        <section id="own-statistik" class="owner-stats-split">
+          <!-- Kiri: Statistik Nilai Katalog vs Penjualan -->
+          <div class="bento-white-card" style="padding:22px 24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:1rem;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                <strong style="font-size:1.05rem;">Statistik Kategori Perak</strong>
+              </div>
+              <span class="badge badge-silver" style="padding:6px 14px;">Bulanan</span>
+            </div>
+
+            <div class="owner-dual-metrics">
+              <div>
+                <div style="font-size:0.76rem;color:var(--purple-muted);">Nilai Stok Katalog</div>
+                <strong style="font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:700;letter-spacing:-0.02em;">Rp 3,06 Jt</strong>
+                <div style="font-size:0.74rem;color:var(--status-success);margin-top:2px;">&#8599; +12,4% dibanding periode lalu</div>
+              </div>
+              <div class="owner-dual-right">
+                <div style="font-size:0.76rem;color:var(--purple-muted);">Realisasi Penjualan</div>
+                <strong style="font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:700;letter-spacing:-0.02em;">Rp 1,04 Jt</strong>
+                <div style="font-size:0.74rem;color:var(--status-success);margin-top:2px;">&#8599; +8,2% transaksi selesai</div>
+              </div>
+            </div>
+
+            <!-- Paired Rounded Bar Chart -->
+            <div class="paired-bars-stage" style="position:relative;">
+              <div class="paired-bar-badge">
+                Rp 1.440.000 - Gelang
+              </div>
+
+              <div class="pair-group">
+                <div class="pair-Track">
+                  <div class="pair-bar-soft" style="height:55%;"></div>
+                  <div class="pair-bar-vivid" style="height:72%;"></div>
+                </div>
+                <span style="font-size:0.74rem;color:var(--purple-muted);">Kalung</span>
+              </div>
+
+              <div class="pair-group">
+                <div class="pair-Track">
+                  <div class="pair-bar-soft" style="height:76%;"></div>
+                  <div class="pair-bar-vivid" style="height:96%;"></div>
+                </div>
+                <span style="font-size:0.74rem;color:var(--purple-deep);font-weight:700;">Gelang</span>
+              </div>
+
+              <div class="pair-group">
+                <div class="pair-Track">
+                  <div class="pair-bar-soft" style="height:36%;"></div>
+                  <div class="pair-bar-vivid" style="height:48%;"></div>
+                </div>
+                <span style="font-size:0.74rem;color:var(--purple-muted);">Anting</span>
+              </div>
+
+              <div class="pair-group">
+                <div class="pair-Track">
+                  <div class="pair-bar-soft" style="height:46%;"></div>
+                  <div class="pair-bar-vivid" style="height:58%;"></div>
+                </div>
+                <span style="font-size:0.74rem;color:var(--purple-muted);">Cincin</span>
+              </div>
+
+              <div class="pair-group">
+                <div class="pair-Track">
+                  <div class="pair-bar-soft" style="height:26%;"></div>
+                  <div class="pair-bar-vivid" style="height:34%;"></div>
+                </div>
+                <span style="font-size:0.74rem;color:var(--purple-muted);">Liontin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: Bubble Cluster Proporsi Kategori -->
+          <div class="bento-white-card" style="padding:22px 24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span>&#10022;</span>
+                <strong style="font-size:1.05rem;">Proporsi Nilai</strong>
+              </div>
+              <span class="badge badge-silver">Bulan Ini &#9662;</span>
+            </div>
+
+            <div class="bubble-cluster-stage">
+              <div class="bubble-circle b-main">
+                <strong style="font-size:1.25rem;">Rp 1,44 Jt</strong>
+                <small style="font-size:0.72rem;">Gelang Perak</small>
+              </div>
+              <div class="bubble-circle b-sec">
+                <strong style="font-size:1.05rem;">Rp 795 Rb</strong>
+                <small style="font-size:0.68rem;">Kalung</small>
+              </div>
+              <div class="bubble-circle b-ter">
+                <strong style="font-size:0.86rem;">Rp 833 Rb</strong>
+                <small style="font-size:0.62rem;">Lainnya</small>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:0.78rem;">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span>Dominasi Gelang (46,4 gr)</span>
+                  <strong>47%</strong>
+                </div>
+                <div style="height:6px;background:#F3EFFC;border-radius:99px;">
+                  <div style="width:47%;height:100%;background:var(--purple-vibrant);border-radius:99px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span>Kontribusi Kalung (26,5 gr)</span>
+                  <strong>26%</strong>
+                </div>
+                <div style="height:6px;background:#F3EFFC;border-radius:99px;">
+                  <div style="width:26%;height:100%;background:var(--periwinkle);border-radius:99px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span>Cincin, Anting dan Liontin (26,3 gr)</span>
+                  <strong>27%</strong>
+                </div>
+                <div style="height:6px;background:#F3EFFC;border-radius:99px;">
+                  <div style="width:27%;height:100%;background:var(--purple-light);border-radius:99px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabel Detail Distribusi Nilai Inventaris per Kategori -->
+        <section id="own-analitik" class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Rincian Nilai Inventaris per Kategori Perhiasan</h2>
+              <p style="font-size:0.8rem;color:var(--purple-muted);">Rekapitulasi varian model, porsi gramasi, dan nilai aset setiap kategori</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table class="bento-modern-table">
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th>Varian</th>
+                    <th>Porsi Stok</th>
+                    <th>Dinamika</th>
+                    <th>Karakteristik Utama</th>
+                    <th>Nilai Total</th>
+                  </tr>
+                </thead>
+                <tbody id="ownerBentoCategoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel Ekspor Dokumen Daftar Harga -->
+        <section id="own-ekspor" class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Ekspor Dokumen Daftar Harga Perhiasan</h2>
+              <p style="font-size:0.8rem;color:var(--purple-muted);">Cetak dokumen resmi Daftar Harga Perhiasan dalam format PDF atau unduh berkas Excel</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="owner-export-box">
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <img src="assets/img/logo/logo_128x128.png" alt="Eropa Silver" width="58" height="58">
+                <div>
+                  <h3 style="font-size:1rem;font-weight:700;color:var(--purple-deep);">Daftar Harga Perhiasan Eropa Silver</h3>
+                  <p style="font-size:0.82rem;color:var(--purple-muted);">17 Model Perhiasan, Total Berat 99,2 gr, Nilai Katalog Rp 3.068.000</p>
+                </div>
+              </div>
+
+              <div class="owner-export-actions">
+                <div class="form-group">
+                  <label class="form-label" for="ownerExportDate">Tanggal Laporan</label>
+                  <input type="date" id="ownerExportDate" class="form-control" value="2026-11-06">
+                </div>
+                <button type="button" id="ownerPrintPdfBtn" class="btn btn-purple">
+                  Cetak PDF Daftar Harga
+                </button>
+                <button type="button" id="ownerDownloadExcelBtn" class="btn btn-dark">
+                  Unduh Excel (.xls)
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modul Struktur Tim Operasional -->
+        <section id="own-kelola-admin" class="panel-card" style="margin-bottom:0;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Struktur Tim Operasional dan Kasir</h2>
+              <p style="font-size:0.8rem;color:var(--purple-muted);">Daftar personel yang bertugas pada operasional harian toko dan layanan kasir</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive" style="margin-bottom:1.15rem;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID Staf</th>
+                    <th>Nama Lengkap</th>
+                    <th>Posisi dan Tanggung Jawab</th>
+                    <th>Jadwal Shift</th>
+                    <th>Kontak</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ownerAdminsTableBody"></tbody>
+              </table>
+            </div>
+
+            <form id="addAdminForm" style="background:var(--purple-canvas);border:1px solid #E4DCFC;padding:1rem;border-radius:14px;">
+              <div style="font-weight:700;font-size:0.85rem;margin-bottom:0.7rem;">+ Tambah Personel Baru</div>
+              <div class="owner-staff-form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="newAdminName">Nama Lengkap</label>
+                  <input type="text" id="newAdminName" class="form-control" placeholder="Nama Staf" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newAdminRole">Jabatan</label>
+                  <input type="text" id="newAdminRole" class="form-control" value="Kasir" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newAdminShift">Jadwal Shift</label>
+                  <select id="newAdminShift" class="form-control">
+                    <option value="Pagi (08:00 - 16:00)">Pagi (08:00 - 16:00)</option>
+                    <option value="Siang (13:00 - 21:00)">Siang (13:00 - 21:00)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newAdminPhone">No. Telepon</label>
+                  <input type="text" id="newAdminPhone" class="form-control" placeholder="0812-xxxx-xxxx">
+                </div>
+                <button type="submit" class="btn btn-purple">Simpan Personel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer Inline Dashboard Rapi -->
+      <footer class="bento-footer">
+        <div>
+          <strong>Eropa Silver</strong> - Executive Suite Pemilik Toko &copy; 2026
+        </div>
+        <div class="bento-footer-links">
+          <a href="index.html">Beranda Toko</a>
+          <a href="laporan-harga.html">Dokumen Daftar Harga</a>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

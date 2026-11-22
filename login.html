@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk ke Akun — Eropa Silver</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/logo/logo_eropa_silver.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="login">
+
+  <!-- Header Ringkas -->
+  <header class="topbar">
+    <div class="topbar-container">
+      <a href="index.html" class="brand-logo-wrap">
+        <img src="assets/img/logo/logo_64x64.png" alt="Eropa Silver" class="brand-logo-desktop" width="52" height="52">
+        <img src="assets/img/logo/logo_48x48.png" alt="Eropa Silver" class="brand-logo-mobile" width="44" height="44">
+        <div class="brand-title-group">
+          <span class="brand-name">EROPA <span>SILVER</span></span>
+          <span class="brand-subtitle">Portal Akun dan Manajemen</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-sm btn-outline-light">&larr; Kembali ke Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Area Login dan Registrasi -->
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <img src="assets/img/logo/logo_128x128.png" alt="Eropa Silver" class="auth-logo-128" width="112" height="112">
+      <h1 style="font-size:1.35rem;font-weight:800;color:#111827;margin-bottom:0.2rem;">Selamat Datang di Eropa Silver</h1>
+      <p style="font-size:0.84rem;color:#6B7280;margin-bottom:1.25rem;">
+        Masuk dengan email dan kata sandi akun Anda
+      </p>
+
+      <!-- Tab Switch Login / Register -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:1.25rem;background:#F3F4F6;padding:0.3rem;border-radius:10px;">
+        <button type="button" id="tabModeLogin" class="cat-tab-btn active" style="width:100%;">Masuk Akun</button>
+        <button type="button" id="tabModeRegister" class="cat-tab-btn" style="width:100%;">Daftar Member</button>
+      </div>
+
+      <!-- Form Masuk -->
+      <form id="loginFormEl" style="text-align:left;">
+        <div class="form-group" style="margin-bottom:0.9rem;">
+          <label class="form-label" for="loginEmail">Alamat Email</label>
+          <input type="email" id="loginEmail" class="form-control" value="paril@gmail.com" placeholder="nama@email.com" required>
+        </div>
+        <div class="form-group" style="margin-bottom:1.2rem;">
+          <label class="form-label" for="loginPassword">Kata Sandi</label>
+          <input type="password" id="loginPassword" class="form-control" value="eropasilver2026" placeholder="Masukkan kata sandi" required>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;padding:0.72rem;border-radius:10px;">
+          Masuk ke Dashboard
+        </button>
+        <p style="font-size:0.72rem;color:#9CA3AF;margin-top:0.85rem;text-align:center;">
+          Peran akun (Pelanggan/Kasir/Pemilik) dikenali otomatis dari email yang Anda gunakan.
+        </p>
+      </form>
+
+      <!-- Form Registrasi Member Baru -->
+      <form id="registerFormEl" style="text-align:left;display:none;">
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="regFullName">Nama Lengkap</label>
+          <input type="text" id="regFullName" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+        </div>
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="regEmail">Alamat Email</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="nama@email.com" required>
+        </div>
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="regPhone">Nomor Telepon / WhatsApp</label>
+          <input type="tel" id="regPhone" class="form-control" placeholder="0812-xxxx-xxxx" required>
+        </div>
+        <div class="form-group" style="margin-bottom:1.2rem;">
+          <label class="form-label" for="regPassword">Buat Kata Sandi</label>
+          <input type="password" id="regPassword" class="form-control" value="perak925" required>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;padding:0.72rem;border-radius:10px;">
+          Buat Akun Member
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 <strong>Eropa Silver</strong>. Keamanan dan Privasi Akun Terlindungi.</span>
+      <span>Butik Perhiasan Perak Murni 925</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Operasional dan Kasir — Eropa Silver</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/logo/logo_eropa_silver.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="admin">
+
+  <div class="lavender-shell" id="adm-top">
+    <div>
+      <!-- Topbar Gaya Kasir Referensi -->
+      <header class="pill-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <a href="index.html">
+            <img src="assets/img/logo/logo_64x64.png" alt="Eropa Silver" class="brand-logo-desktop" width="44" height="44">
+            <img src="assets/img/logo/logo_48x48.png" alt="Eropa Silver" class="brand-logo-mobile" width="40" height="40">
+          </a>
+          <h1 style="font-size:1.35rem;font-weight:700;color:var(--purple-deep);">
+            Halo, <span class="js-user-fullname">Kasir</span>
+          </h1>
+        </div>
+
+        <nav class="center-pill-nav" aria-label="Menu Kasir">
+          <button type="button" class="pill-nav-btn active-lavender bento-nav-item" data-target="adm-top">Overview</button>
+          <button type="button" class="pill-nav-btn bento-nav-item" data-target="section-kalkulator-admin">Kalkulator</button>
+          <button type="button" class="pill-nav-btn bento-nav-item" data-target="section-katalog-admin">Katalog (17)</button>
+          <button type="button" class="pill-nav-btn bento-nav-item" data-target="section-verifikasi-admin">Verifikasi</button>
+          <button type="button" class="pill-nav-btn bento-nav-item" data-target="section-potong-admin">Potong</button>
+          <button type="button" class="pill-nav-btn bento-nav-item" data-target="section-tukar-admin">Tukar / Jual</button>
+        </nav>
+
+        <div class="topbar-right-pills">
+          <button type="button" class="icon-pill-btn js-reset-data" title="Reset Data">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <a href="#section-verifikasi-admin" class="icon-pill-btn">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <strong id="admPendingVerify">4</strong>
+          </a>
+          <button type="button" class="icon-pill-btn js-logout-btn" title="Keluar dari Akun">
+            <span>&#10162;</span>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- BARIS 1: 2 Kartu Hero Utama (Terinspirasi Kasir referensi.jpg) -->
+      <section class="cashier-hero-grid">
+        <!-- Kiri: Kartu Putih Nilai Katalog dan Aksi Cepat -->
+        <div class="cashier-balance-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="currency-switcher">
+              <button type="button" class="curr-pill active js-adm-cat-filter" data-cat="ALL">Semua SKU</button>
+              <button type="button" class="curr-pill js-adm-cat-filter" data-cat="GELANG">Gelang</button>
+              <button type="button" class="curr-pill js-adm-cat-filter" data-cat="KALUNG">Kalung</button>
+            </div>
+            <div style="text-align:right;">
+              <small style="display:block;font-size:0.7rem;color:var(--purple-muted);">ID Operasional</small>
+              <strong style="font-size:0.9rem;" class="js-user-id">#KSR-0104</strong>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.8rem;color:var(--purple-muted);margin-top:14px;">Total Nilai Inventaris Katalog</div>
+            <div class="cashier-balance-row">
+              <div class="giant-balance-text">Rp 3.068.000</div>
+              <span class="badge badge-silver" id="admTotalSku">17 Model</span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="#section-kalkulator-admin" class="btn btn-dark">+ Update Harga SKU</a>
+              <a href="#section-verifikasi-admin" class="btn btn-outline">Cek Pembayaran</a>
+            </div>
+            <a href="#section-katalog-admin" class="circle-arrow-btn lg" title="Lihat Katalog Lengkap">&#8599;</a>
+          </div>
+        </div>
+
+        <!-- Kanan: Kartu Ungu Muda Priority (Terinspirasi Kasir referensi.jpg) -->
+        <div class="lavender-priority-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="priority-badge-pill">PRIORITAS OPERASIONAL &#10022;</span>
+            <a href="laporan-harga.html" class="circle-arrow-btn" title="Cetak Daftar Harga"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></a>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.82rem;font-weight:600;opacity:0.8;">Total Gramasi Perak Etalase</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+              <strong class="cashier-weight-num" id="admTotalWeight">99,2 gr</strong>
+              <span style="background:#FFFFFF;color:var(--purple-deep);padding:4px 12px;border-radius:99px;font-size:0.74rem;font-weight:700;">
+                +100% Perak 925
+              </span>
+            </div>
+          </div>
+
+          <div class="priority-subcards-grid">
+            <div class="priority-subcard">
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--purple-muted);margin-bottom:4px;">
+                <span>Tarif Reguler (30rb)</span>
+                <span>&#9734;</span>
+              </div>
+              <strong style="font-size:1.1rem;">80,8 Gram</strong>
+            </div>
+            <div class="priority-subcard">
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--purple-muted);margin-bottom:4px;">
+                <span>Tarif Permata (35rb)</span>
+                <span>&#10022;</span>
+              </div>
+              <strong style="font-size:1.1rem;">18,4 Gram</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BARIS 2: 3 Kartu Bento Bawah (Ring Gauge, Progress Bars, Konfirmasi Cepat) -->
+      <section class="cashier-bottom-trio">
+        <!-- Kartu 1: Ring Gauge Komposisi Stok -->
+        <div class="bento-white-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="circle-arrow-btn" style="width:32px;height:32px;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20"/><path d="M12 22 8 9l4-6 4 6-4 13z"/></svg></span>
+              <strong style="font-size:0.98rem;">Komposisi Stok</strong>
+            </div>
+            <span class="badge badge-silver">5 Kategori</span>
+          </div>
+
+          <div class="ring-gauge-wrap" style="margin:14px auto;">
+            <div class="ring-gauge-inner">
+              <strong id="admSageModels">99,2 gr</strong>
+              <small style="color:var(--purple-vibrant);font-weight:700;">17 Koleksi</small>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin-bottom:10px;">
+            <span class="badge badge-silver">&#10022; Dominasi Gelang 46,9%</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.76rem;color:var(--purple-muted);">
+            <div>Gelang: <strong>Rp 1,44 Jt</strong></div>
+            <div>Kalung: <strong>Rp 795 Rb</strong></div>
+            <div>Cincin: <strong>Rp 385 Rb</strong></div>
+            <div>Anting: <strong>Rp 344 Rb</strong></div>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Distribusi Nilai Kategori dan Progress Bars -->
+        <div class="bento-white-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="circle-arrow-btn" style="width:32px;height:32px;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+              <strong style="font-size:0.98rem;">Nilai per Kategori</strong>
+            </div>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--purple-vibrant);">Rp 3,06 Jt</span>
+          </div>
+
+          <div style="margin:12px 0;">
+            <div style="font-size:1.85rem;font-weight:700;line-height:1.1;">Rp 1.440.000</div>
+            <small style="color:var(--purple-vibrant);font-weight:600;">&#8599; Kategori Gelang (46,4 gr)</small>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:3px;">
+                <span>Gelang (4 Model)</span>
+                <strong>Rp 1.440.000</strong>
+              </div>
+              <div style="height:8px;background:#F3EFFC;border-radius:99px;position:relative;">
+                <div style="width:47%;height:100%;background:var(--purple-vibrant);border-radius:99px;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:3px;">
+                <span>Kalung (4 Model)</span>
+                <strong>Rp 795.000</strong>
+              </div>
+              <div style="height:8px;background:#F3EFFC;border-radius:99px;">
+                <div style="width:26%;height:100%;background:var(--purple-light);border-radius:99px;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:3px;">
+                <span>Cincin dan Anting (7 Model)</span>
+                <strong>Rp 729.000</strong>
+              </div>
+              <div style="height:8px;background:#F3EFFC;border-radius:99px;">
+                <div style="width:24%;height:100%;background:var(--periwinkle);border-radius:99px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Konfirmasi Pembayaran dan Aktivitas Cepat -->
+        <div class="bento-white-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="circle-arrow-btn" style="width:32px;height:32px;"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+              <strong style="font-size:0.98rem;">Transaksi Masuk</strong>
+            </div>
+            <a href="#section-verifikasi-admin" class="circle-arrow-btn" style="width:32px;height:32px;" title="Lihat Semua">&#8599;</a>
+          </div>
+
+          <div class="tx-confirm-highlight">
+            <div>
+              <strong style="font-size:0.82rem;display:block;">#INV-2611-04 - Gelang Bangkok</strong>
+              <small style="color:var(--purple-vibrant);font-size:0.72rem;">Menunggu Konfirmasi Pembayaran</small>
+            </div>
+            <a href="#section-verifikasi-admin" class="circle-action-ok" style="display:inline-flex;align-items:center;justify-content:center;" title="Verifikasi Sekarang">&#10003;</a>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:0.82rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>Kalung Model Tambang</strong>
+                <div style="font-size:0.72rem;color:var(--purple-muted);">Siti Rahmawati - 10,0 gr</div>
+              </div>
+              <strong style="color:var(--status-success);">+Rp 300.000</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>Gelang Model Sisik Naga</strong>
+                <div style="font-size:0.72rem;color:var(--purple-muted);">Paril - 20,0 gr</div>
+              </div>
+              <strong style="color:var(--status-success);">+Rp 600.000</strong>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>Layanan Potong dan Tukar Tambah</strong>
+                <div style="font-size:0.72rem;color:var(--purple-muted);">Transaksi layanan kasir tercatat</div>
+              </div>
+              <a href="#section-log-layanan" class="badge badge-gold"><span id="admServiceCount">0</span> Transaksi</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kalkulator Gramasi dan Pembaruan Harga Katalog -->
+      <section id="section-kalkulator-admin" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Kalkulator Gramasi dan Pembaruan Harga Katalog</h2>
+            <p style="font-size:0.8rem;color:var(--purple-muted);">Pilih koleksi untuk memperbarui berat atau menambahkan model baru</p>
+          </div>
+          <span class="badge badge-gold">Tarif Rp 30rb dan Rp 35rb / gr</span>
+        </div>
+        <div class="panel-body">
+          <div class="calc-box">
+            <div class="form-group" style="margin-bottom:0.85rem;">
+              <label class="form-label" for="admCalcSkuSelect">Pilih Koleksi SKU</label>
+              <select id="admCalcSkuSelect" class="form-control"></select>
+            </div>
+
+            <div class="calc-grid">
+              <div class="form-group">
+                <label class="form-label" for="admCalcCategory">Kategori</label>
+                <select id="admCalcCategory" class="form-control">
+                  <option value="KALUNG">Kalung</option>
+                  <option value="GELANG" selected>Gelang</option>
+                  <option value="ANTING">Anting</option>
+                  <option value="CINCIN">Cincin</option>
+                  <option value="LIONTIN">Liontin</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admCalcModel">Nama Model</label>
+                <input type="text" id="admCalcModel" class="form-control" value="Model Bangkok">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admCalcWeight">Berat (gr)</label>
+                <input type="number" id="admCalcWeight" class="form-control" step="0.1" min="0.5" value="9.6">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admCalcRate">Tarif / Gram</label>
+                <select id="admCalcRate" class="form-control">
+                  <option value="30">Rp 30.000 / gr</option>
+                  <option value="35" selected>Rp 35.000 / gr</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-result-banner">
+              <div>
+                <div style="font-size:0.72rem;color:var(--purple-light);font-weight:700;text-transform:uppercase;">Hasil Perhitungan Harga</div>
+                <div id="admCalcFormulaText" class="calc-formula-text">Berat 9,6 gr &times; Tarif Rp 35.000/gr</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+                <div id="admCalcResultValue" class="calc-total-highlight">Rp 336.000</div>
+                <button type="button" id="admCalcSaveBtn" class="btn btn-lavender">
+                  Simpan ke Katalog
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daftar Koleksi Katalog -->
+      <section id="section-katalog-admin" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Manajemen Katalog Perhiasan (<span id="admCatalogFilterLabel">Semua Kategori</span>)</h2>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+            <input type="search" id="admSidebarSearch" class="form-control" placeholder="Cari SKU/model..." style="flex:1 1 160px;min-width:140px;">
+            <button type="button" class="btn btn-sm btn-outline js-adm-cat-filter active" data-cat="ALL">Semua</button>
+            <button type="button" class="btn btn-sm btn-outline js-adm-cat-filter" data-cat="KALUNG">Kalung</button>
+            <button type="button" class="btn btn-sm btn-outline js-adm-cat-filter" data-cat="GELANG">Gelang</button>
+            <button type="button" class="btn btn-sm btn-outline js-adm-cat-filter" data-cat="ANTING">Anting</button>
+            <button type="button" class="btn btn-sm btn-outline js-adm-cat-filter" data-cat="CINCIN">Cincin</button>
+            <button type="button" class="btn btn-sm btn-outline js-adm-cat-filter" data-cat="LIONTIN">Liontin</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="bento-modern-table">
+              <thead>
+                <tr>
+                  <th>Koleksi dan Kode</th>
+                  <th>Stok</th>
+                  <th>Gramasi</th>
+                  <th>Tren</th>
+                  <th>Kategori Tarif</th>
+                  <th>Harga Jual</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="admCatalogTableBody"></tbody>
+              <tfoot id="admCatalogTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Antrean Verifikasi Pembayaran -->
+      <section id="section-verifikasi-admin" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Antrean Verifikasi Pembayaran Pelanggan</h2>
+            <p style="font-size:0.8rem;color:var(--purple-muted);">Validasi bukti pembayaran untuk menyelesaikan transaksi</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Nota</th>
+                  <th>Pelanggan dan Metode</th>
+                  <th>Rincian Koleksi</th>
+                  <th>Total Tagihan</th>
+                  <th>Status Pembayaran</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="admOrdersVerifyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kasir: Potong Gelang / Kalung Rantai -->
+      <section id="section-potong-admin" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Kasir: Potong Gelang dan Kalung Rantai</h2>
+            <p style="font-size:0.8rem;color:var(--purple-muted);">Hanya gelang dan kalung model rantai yang bisa dipotong. Timbang ulang lalu harga dihitung per gram.</p>
+          </div>
+          <span class="badge badge-gold"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg> Hitung Ulang per Gram</span>
+        </div>
+        <div class="panel-body">
+          <div class="calc-box">
+            <div class="calc-grid">
+              <div class="form-group calc-span-2">
+                <label class="form-label" for="cutSkuSelect">Perhiasan Rantai</label>
+                <select id="cutSkuSelect" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cutOriginalWeight">Berat Awal</label>
+                <input type="text" id="cutOriginalWeight" class="form-control" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cutNewWeight">Berat Setelah Dipotong (gr)</label>
+                <input type="number" id="cutNewWeight" class="form-control" step="0.1" min="0.1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cutCustomerName">Nama Pembeli</label>
+                <input type="text" id="cutCustomerName" class="form-control" placeholder="Pembeli Langsung">
+              </div>
+            </div>
+            <div class="calc-result-banner">
+              <div>
+                <div style="font-size:0.72rem;color:var(--purple-light);font-weight:700;text-transform:uppercase;">Harga Setelah Dipotong</div>
+                <div id="cutFormulaText" class="calc-formula-text">-</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+                <div id="cutResultValue" class="calc-total-highlight">-</div>
+                <button type="button" id="cutSaveBtn" class="btn btn-lavender">Simpan dan Cetak Nota</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kasir: Tukar Tambah dan Jual Kembali -->
+      <section id="section-tukar-admin" class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Kasir: Tukar Tambah dan Jual Kembali</h2>
+            <p style="font-size:0.8rem;color:var(--purple-muted);">Hanya menerima perhiasan yang dibeli di Eropa Silver (wajib nota lunas). Toko tidak menerima perhiasan dari luar.</p>
+          </div>
+          <span class="badge badge-gold">&#8644; Wajib Nota Eropa Silver</span>
+        </div>
+        <div class="panel-body">
+          <div class="calc-box">
+            <div class="calc-grid">
+              <div class="form-group">
+                <label class="form-label" for="tradeType">Jenis Transaksi</label>
+                <select id="tradeType" class="form-control">
+                  <option value="tukar">Tukar Tambah</option>
+                  <option value="jual">Jual Kembali ke Toko</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tradeInvoiceNo">No. Nota Pembelian</label>
+                <div class="inline-input-action">
+                  <input type="text" id="tradeInvoiceNo" class="form-control" placeholder="#INV-2611-02">
+                  <button type="button" id="tradeCheckBtn" class="btn btn-sm btn-lavender">Cek Nota</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tradeItemSelect">Perhiasan pada Nota</label>
+                <select id="tradeItemSelect" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tradeWeight">Berat Timbang Ulang (gr)</label>
+                <input type="number" id="tradeWeight" class="form-control" step="0.1" min="0.1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tradeBuybackRate">Harga Beli Kembali (ribu Rp / gr)</label>
+                <input type="number" id="tradeBuybackRate" class="form-control" step="1" min="1" value="30">
+              </div>
+              <div class="form-group" id="tradeNewSkuGroup">
+                <label class="form-label" for="tradeNewSku">Perhiasan Pengganti</label>
+                <select id="tradeNewSku" class="form-control"></select>
+              </div>
+            </div>
+            <div id="tradeInvoiceStatus" class="trade-status"></div>
+            <div class="calc-result-banner">
+              <div>
+                <div id="tradeResultLabel" style="font-size:0.72rem;color:var(--purple-light);font-weight:700;text-transform:uppercase;">Hasil Perhitungan</div>
+                <div id="tradeFormulaText" class="calc-formula-text">-</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+                <div id="tradeResultValue" class="calc-total-highlight">-</div>
+                <button type="button" id="tradeSaveBtn" class="btn btn-lavender">Proses Transaksi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Riwayat Layanan Kasir -->
+      <section id="section-log-layanan" class="panel-card" style="margin-bottom:0;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Riwayat Layanan Potong, Tukar Tambah dan Jual Kembali</h2>
+            <p style="font-size:0.8rem;color:var(--purple-muted);">Seluruh transaksi dibayar lunas &mdash; toko tidak menerima cicilan</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Jenis</th>
+                  <th>Referensi Nota</th>
+                  <th>Pelanggan</th>
+                  <th>Rincian</th>
+                  <th style="text-align:right;">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="admServiceLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer Inline Dashboard Rapi -->
+    <footer class="bento-footer">
+      <div>
+        <strong>Eropa Silver</strong> - Dashboard Operasional dan Kasir &copy; 2026
+      </div>
+      <div class="bento-footer-links">
+        <a href="index.html">Beranda Toko</a>
+        <a href="laporan-harga.html">Cetak Daftar Harga</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
